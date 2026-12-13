@@ -1,0 +1,546 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #f7f5f0;
+  --sand: #e5d9ca;
+  --sand-soft: #f5eee6;
+  --ink: #1f1c19;
+  --charcoal: #302c28;
+  --muted: #6b635b;
+  --line: #c2b8ab;
+  --accent: #735a45;
+  --accent-light: #92745b;
+  --white: #ffffff;
+  --font-display: var(--font-jakarta), system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: auto;
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--ink);
+    color: var(--paper);
+  }
+}
+
+@layer components {
+  .skip-link {
+    position: fixed;
+    top: -100px;
+    left: 16px;
+    z-index: 100;
+    background: var(--ink);
+    color: var(--white);
+    padding: 10px 16px;
+    font-size: 13px;
+    border-radius: 4px;
+    transition: top 0.2s ease;
+  }
+  .skip-link:focus {
+    top: 16px;
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .container-kova {
+    width: 100%;
+    max-width: 1260px;
+    margin-inline: auto;
+    padding-inline: 20px;
+  }
+
+  @media (min-width: 768px) {
+    .container-kova {
+      padding-inline: 36px;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .container-kova {
+      padding-inline: 48px;
+    }
+  }
+
+  .kova-marquee {
+    display: flex;
+    width: max-content;
+    animation: kova-scroll 28s linear infinite;
+  }
+  .kova-marquee:hover {
+    animation-play-state: paused;
+  }
+
+  @keyframes kova-scroll {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* Pure-CSS Navbar States matching Scissor (full-width dark charcoal on scroll) */
+  .kova-nav {
+    position: fixed;
+    top: 16px;
+    left: 16px;
+    right: 16px;
+    z-index: 50;
+    border-radius: 6px;
+    transition:
+      background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+      top 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+      left 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+      right 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+      border-radius 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  html[data-nav="hero"] .kova-nav {
+    background-color: transparent;
+  }
+
+  html[data-nav="solid"] .kova-nav,
+  html[data-nav="top"] .kova-nav {
+    top: 0;
+    left: 0;
+    right: 0;
+    border-radius: 0;
+    background-color: #1f1c19;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.16);
+  }
+
+  @keyframes kova-hero-kenburns {
+    0% {
+      transform: scale(1.08);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  @keyframes kova-fade-case {
+    0% {
+      opacity: 0;
+      transform: translate3d(0, 8px, 0);
+    }
+    100% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  .kova-footer-link {
+    color: rgba(247, 245, 240, 0.85);
+    transition: color 0.2s cubic-bezier(0.44, 0, 0.56, 1);
+  }
+  .kova-footer-link:hover {
+    color: var(--line);
+  }
+
+  .kova-nav-ink {
+    color: var(--paper);
+    transition: color 0.2s cubic-bezier(0.44, 0, 0.56, 1);
+  }
+  .kova-nav-ink:hover {
+    color: var(--line);
+  }
+
+  /* Verbatim Scissor Hero Feature Card hover (350ms [0.16, 1, 0.3, 1] border -> #92745b) */
+  .kova-feature-card {
+    border: 1px solid rgba(247, 245, 240, 0.22);
+    background-color: rgba(31, 28, 25, 0.62);
+    backdrop-filter: blur(16px);
+    transition: border-color 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .kova-feature-card:hover {
+    border-color: var(--accent-light);
+  }
+
+  /* Verbatim Scissor Stylist card hover (300ms [0.16, 1, 0.3, 1] name -> #735a45) */
+  .kova-stylist-name {
+    color: var(--ink);
+    transition: color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .kova-stylist-card:hover .kova-stylist-name {
+    color: var(--accent);
+  }
+  .kova-stylist-card img {
+    transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .kova-stylist-card:hover img {
+    transform: scale(1.03);
+  }
+
+  /* Verbatim Scissor Button Curtain-Wipe Overlay (framer-FvcWE / framer-zk1yxt / framer-1SXSG) + -45deg Arrow */
+  .kova-nav-cta,
+  .btn-kova-light,
+  .btn-kova-ghost,
+  .btn-kova-dark,
+  .btn-kova-submit,
+  .btn-kova-outline {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .kova-nav-cta > *,
+  .btn-kova-light > *,
+  .btn-kova-ghost > *,
+  .btn-kova-dark > *,
+  .btn-kova-submit > *,
+  .btn-kova-outline > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .kova-nav-cta::before,
+  .btn-kova-light::before,
+  .btn-kova-ghost::before,
+  .btn-kova-dark::before,
+  .btn-kova-submit::before,
+  .btn-kova-outline::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 100%;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+    transition: top 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .kova-nav-cta:hover::before,
+  .btn-kova-light:hover::before,
+  .btn-kova-ghost:hover::before,
+  .btn-kova-dark:hover::before,
+  .btn-kova-submit:hover::before,
+  .btn-kova-outline:hover::before {
+    top: 0%;
+  }
+
+  .kova-nav-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 22px;
+    border-radius: 0px;
+    background-color: var(--paper);
+    color: var(--charcoal);
+    font-size: 13px;
+    font-weight: 500;
+    transition: color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .kova-nav-cta::before {
+    background-color: var(--accent-light);
+  }
+  .kova-nav-cta svg {
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .kova-nav-cta:hover {
+    color: var(--paper);
+  }
+  .kova-nav-cta:hover svg {
+    transform: rotate(-45deg);
+  }
+
+  .btn-kova-light {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px 24px;
+    border-radius: 0px;
+    background-color: var(--paper);
+    color: var(--charcoal);
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .btn-kova-light::before {
+    background-color: var(--accent-light);
+  }
+  .btn-kova-light svg {
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .btn-kova-light:hover {
+    color: var(--paper);
+  }
+  .btn-kova-light:hover svg {
+    transform: rotate(-45deg);
+  }
+
+  .btn-kova-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px 24px;
+    border-radius: 0px;
+    background-color: rgba(245, 238, 230, 0.12);
+    border: 1px solid rgba(245, 238, 230, 0.24);
+    color: var(--paper);
+    font-size: 14px;
+    font-weight: 500;
+    backdrop-filter: blur(12px);
+    transition:
+      color 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .btn-kova-ghost::before {
+    background-color: var(--paper);
+  }
+  .btn-kova-ghost svg {
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .btn-kova-ghost:hover {
+    color: var(--charcoal);
+    border-color: var(--paper);
+  }
+  .btn-kova-ghost:hover svg {
+    transform: rotate(-45deg);
+  }
+
+  .btn-kova-dark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px 24px;
+    border-radius: 2px;
+    background-color: var(--ink);
+    color: var(--paper);
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .btn-kova-dark::before {
+    background-color: var(--accent);
+  }
+  .btn-kova-dark svg {
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .btn-kova-dark:hover {
+    color: var(--paper);
+  }
+  .btn-kova-dark:hover svg {
+    transform: rotate(-45deg);
+  }
+
+  .btn-kova-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 18px 24px;
+    border-radius: 2px;
+    background-color: var(--ink);
+    color: var(--paper);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .btn-kova-submit::before {
+    background-color: var(--accent);
+  }
+  .btn-kova-submit svg {
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .btn-kova-submit:hover {
+    color: var(--paper);
+  }
+  .btn-kova-submit:hover svg {
+    transform: rotate(-45deg);
+  }
+
+  .btn-kova-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px 24px;
+    border-radius: 0px;
+    border: 1px solid var(--charcoal);
+    background-color: transparent;
+    color: var(--charcoal);
+    font-size: 14px;
+    font-weight: 500;
+    transition:
+      color 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .btn-kova-outline::before {
+    background-color: var(--charcoal);
+  }
+  .btn-kova-outline svg {
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .btn-kova-outline:hover {
+    color: var(--paper);
+    border-color: var(--charcoal);
+  }
+  .btn-kova-outline:hover svg {
+    transform: rotate(-45deg);
+  }
+
+  /* Verbatim Scissor Word-by-Word Blur Reveals */
+  .kova-word-hero {
+    display: inline-block;
+    opacity: 0.001;
+    filter: blur(10px);
+    transform: translateY(50px);
+    transition:
+      opacity 1s cubic-bezier(0.16, 1, 0.3, 1),
+      filter 1s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, filter, transform;
+  }
+  .kova-word-section {
+    display: inline-block;
+    opacity: 0.001;
+    filter: blur(8px);
+    transform: translateY(40px);
+    transition:
+      opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+      filter 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, filter, transform;
+  }
+  .kova-word-hero.is-visible,
+  .kova-word-section.is-visible {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateY(0px);
+  }
+
+  /* Verbatim Scissor Blur-Reveals (900ms cubic-bezier(0.16, 1, 0.3, 1)) */
+  .kova-blur-hero {
+    opacity: 0.001;
+    filter: blur(10px);
+    transform: translateY(50px);
+    transition:
+      opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+      filter 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .kova-blur-heading {
+    opacity: 0.001;
+    filter: blur(8px);
+    transform: translateY(40px);
+    transition:
+      opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+      filter 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .kova-reveal-card {
+    opacity: 0;
+    transform: translateY(32px);
+    transition:
+      opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .kova-blur-hero.is-visible,
+  .kova-blur-heading.is-visible,
+  .kova-reveal-card.is-visible {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateY(0px);
+  }
+  .kova-reveal-card.is-visible:hover,
+  .kova-reveal-card.is-visible > *:hover {
+    transition-delay: 0s !important;
+  }
+
+  .kova-card-hover {
+    transition:
+      border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .kova-card-hover:hover {
+    border-color: var(--ink);
+    box-shadow: 0 12px 32px rgba(31, 28, 25, 0.08);
+    transform: translateY(-3px);
+  }
+  .kova-card-hover img {
+    transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .kova-card-hover:hover img {
+    transform: scale(1.04);
+  }
+
+  .accordion-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      grid-template-rows 0.45s cubic-bezier(0.65, 0, 0.35, 1),
+      opacity 0.35s cubic-bezier(0.65, 0, 0.35, 1),
+      visibility 0s linear 0.45s;
+  }
+  .accordion-panel[data-open="true"] {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    visibility: visible;
+    transition:
+      grid-template-rows 0.45s cubic-bezier(0.65, 0, 0.35, 1),
+      opacity 0.35s cubic-bezier(0.65, 0, 0.35, 1),
+      visibility 0s linear 0s;
+  }
+  .accordion-panel-service {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      grid-template-rows 0.55s cubic-bezier(0.65, 0, 0.35, 1),
+      opacity 0.42s cubic-bezier(0.65, 0, 0.35, 1),
+      visibility 0s linear 0.55s;
+  }
+  .accordion-panel-service[data-open="true"] {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    visibility: visible;
+    transition:
+      grid-template-rows 0.55s cubic-bezier(0.65, 0, 0.35, 1),
+      opacity 0.42s cubic-bezier(0.65, 0, 0.35, 1),
+      visibility 0s linear 0s;
+  }
+  .accordion-inner {
+    overflow: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kova-marquee {
+    animation: none;
+  }
+  .kova-blur-hero,
+  .kova-blur-heading,
+  .kova-reveal-card,
+  .kova-word-hero,
+  .kova-word-section {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
